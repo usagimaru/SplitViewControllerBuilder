@@ -82,7 +82,7 @@ let splitViewController = NSSplitViewController.build(splitViewClass: MySplitVie
 splitViewController.addSidebar(sidebarVC, splitViewItemClass: MySplitViewItem.self)
 ```
 
-デフォルトでは`build()`は`SplitView`（divider位置のカスタムアニメーション対応）を、各addメソッドは`SplitViewItem`（collapseのカスタムアニメーション対応）を使用します。
+デフォルトでは`build()`は`SplitView`を、各addメソッドは`SplitViewItem`を使用します。どちらも標準のアニメーションを差し替えられます（[カスタムアニメーション](#カスタムアニメーション)を参照）。
 
 
 ### Split View Itemへのアクセス
@@ -116,7 +116,29 @@ item.toggleCollapsed(animated: true)
 item.setCollapsed(true, animated: true)
 ```
 
-どちらのメソッドもアクセシビリティの**視差効果を減らす**設定を自動的に尊重します。
+
+### カスタムアニメーション
+
+デフォルトではシステム標準のアニメーションを使用します。組み込みのease-out-quintアニメーションを使う場合:
+
+```swift
+// SplitViewItemの折りたたみアニメーション
+SplitViewItem.customCollapseAnimation = SplitViewItem.easeOutQuintAnimation(duration: nil)
+
+// SplitViewのdivider位置アニメーション
+SplitView.customSplitPositionAnimation = SplitViewItem.easeOutQuintAnimation(duration: nil)
+```
+
+`duration`に`nil`を渡すと`SplitViewItem.defaultDuration`（0.45秒）を使用します。`nil`を設定するとシステム標準のアニメーションに戻ります。
+
+独自のアニメーションを使う場合は、任意の`CAAnimation`を設定します:
+
+```swift
+let animation = CABasicAnimation()
+animation.duration = 0.3
+animation.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+SplitViewItem.customCollapseAnimation = animation
+```
 
 
 ## ライセンス

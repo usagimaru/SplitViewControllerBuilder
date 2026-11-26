@@ -18,14 +18,12 @@ open class SplitViewItem: NSSplitViewItem {
 		return anim
 	}
 	
+	/// Uses the system default animation when nil
+	nonisolated(unsafe) public static var customCollapseAnimation: CAAnimation?
+	
 	open override class func defaultAnimation(forKey key: NSAnimatablePropertyKey) -> Any? {
-		if NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
-			return nil
-		}
-		
-		// isCollapsedのアニメーションを変える
-		if key == "collapsed" {
-			return Self.easeOutQuintAnimation(duration: nil)
+		if key == "collapsed", let customCollapseAnimation {
+			return customCollapseAnimation
 		}
 		else {
 			return super.defaultAnimation(forKey: key)
@@ -38,7 +36,7 @@ public extension NSSplitViewItem {
 	
 	@discardableResult
 	func toggleCollapsed(animated: Bool) -> Bool {
-		if animated && !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
+		if animated {
 			animator().isCollapsed.toggle()
 		}
 		else {
@@ -51,7 +49,7 @@ public extension NSSplitViewItem {
 	/// Run `Bool.toggle()` to `isCollapsed` when `state` is nil
 	@discardableResult
 	func setCollapsed(_ state: Bool?, animated: Bool) -> Bool {
-		if animated && !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
+		if animated {
 			if let state {
 				animator().isCollapsed = state
 			}

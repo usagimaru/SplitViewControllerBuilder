@@ -83,7 +83,7 @@ let splitViewController = NSSplitViewController.build(splitViewClass: MySplitVie
 splitViewController.addSidebar(sidebarVC, splitViewItemClass: MySplitViewItem.self)
 ```
 
-By default, `build()` uses `SplitView` (which provides custom animation support for divider positions) and each add method uses `SplitViewItem` (which provides custom collapse animation).
+By default, `build()` uses `SplitView` and each add method uses `SplitViewItem`. Both allow replacing the default animations (see [Custom Animations](#custom-animations)).
 
 
 ### Accessing Split View Items
@@ -117,7 +117,29 @@ item.toggleCollapsed(animated: true)
 item.setCollapsed(true, animated: true)
 ```
 
-Both methods automatically respect the **Reduce Motion** accessibility setting.
+
+### Custom Animations
+
+By default, the system animations are used. To use the built-in ease-out-quint animation:
+
+```swift
+// Collapse animation of SplitViewItem
+SplitViewItem.customCollapseAnimation = SplitViewItem.easeOutQuintAnimation(duration: nil)
+
+// Divider position animation of SplitView
+SplitView.customSplitPositionAnimation = SplitViewItem.easeOutQuintAnimation(duration: nil)
+```
+
+Passing `nil` as `duration` uses `SplitViewItem.defaultDuration` (0.45 seconds). Set `nil` to restore the system animation.
+
+To use your own animation, assign any `CAAnimation`:
+
+```swift
+let animation = CABasicAnimation()
+animation.duration = 0.3
+animation.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+SplitViewItem.customCollapseAnimation = animation
+```
 
 
 ## License

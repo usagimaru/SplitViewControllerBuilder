@@ -159,13 +159,12 @@ open class SplitView: NSSplitView {
 	// https://lists.apple.com/archives/cocoa-dev/2011/Jun/msg00453.html
 	// https://stackoverflow.com/questions/33853708/unable-to-animate-a-swift-custom-property-with-animator-osx
 	
+	/// Uses the system default animation when nil
+	nonisolated(unsafe) public static var customSplitPositionAnimation: CAAnimation?
+	
 	open override class func defaultAnimation(forKey key: NSAnimatablePropertyKey) -> Any? {
-		if NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
-			return nil
-		}
-		
-		if key == "splitPosition" {
-			return SplitViewItem.easeOutQuintAnimation(duration: nil)
+		if key == "splitPosition", let customSplitPositionAnimation {
+			return customSplitPositionAnimation
 		}
 		else {
 			return super.defaultAnimation(forKey: key)

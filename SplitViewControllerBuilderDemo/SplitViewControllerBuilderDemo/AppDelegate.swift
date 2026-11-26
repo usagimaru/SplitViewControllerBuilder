@@ -53,7 +53,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
 		let toolbar = NSToolbar(identifier: ToolbarController.toolbarIdentifier)
 		toolbar.delegate = toolbarController
-		toolbar.displayMode = .iconOnly
+		toolbar.displayMode = .iconAndLabel
 
 		// Window
 		let wc = NSWindowController(window: window)
